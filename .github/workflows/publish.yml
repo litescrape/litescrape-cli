@@ -1,25 +1,37 @@
-# Publishes to npm when a version tag is pushed: v0.1.0 for version 0.1.0 in package.json.
-# Uses npm trusted publishing: on npmjs.com, add this repository and publish.yml as the package's trusted publisher.
+# Tests every push to main, and publishes it to npm if package.json has a version that is not there yet.
+# To release, raise the version in the pull request. npm trusts this file by its name, so there is no token.
 name: Publish
 
 on:
   push:
-    tags: ['v*']
+    branches: [main]
 
 permissions:
   contents: read
-  id-token: write
+
+concurrency: publish
 
 jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
   publish:
+    needs: test
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-      - name: Check that the tag matches the package version
-        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
-      - run: npm test
-      - run: npm publish --provenance
+      - name: Publish a new version
+        run: |
+          package=$(node -p "const { name, version } = require('./package.json'); name + '@' + version")
+          if [ -n "$(npm view "$package" version)" ]; then
+            echo "$package is already on npm. Nothing to publish."
+          else
+            npm publish
+          fi
