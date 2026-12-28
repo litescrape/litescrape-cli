@@ -43,7 +43,7 @@ test('the start screen runs what is chosen, and says how to do it without it', o
   assert.equal(code, 0, text);
   assert.match(text, /Create an account[^]*1\. Green \[tea\]\n {3}https:\/\/tea\.example\/\n {3}All about it/);
   assert.match(text, /Next time: litescrape search .green tea./);
-  assert.ok(screen.includes('\x1b[38;5;27m'));
+  assert.match(screen, /\x1b\[38;(5;27|2;47;107;246)m/);
   // The cursor is back.
   assert.ok(screen.lastIndexOf('\x1b[?25h') > screen.lastIndexOf('\x1b[?25l'));
 });

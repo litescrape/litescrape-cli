@@ -102,8 +102,8 @@ test('env writes nothing in a repository when Git is missing or refuses it', asy
   const missing = await run(['env'], noGit);
   assert.equal(missing.code, 1);
   assert.match(missing.out, /Git is not installed/);
-  // What Git does with a folder that belongs to another user.
-  const refused = await run(['env'], { env: { GIT_TEST_ASSUME_DIFFERENT_OWNER: '1' } });
+  // What Git does with a folder that belongs to another user. CI machines trust every folder in their system settings.
+  const refused = await run(['env'], { env: { GIT_TEST_ASSUME_DIFFERENT_OWNER: '1', GIT_CONFIG_NOSYSTEM: '1' } });
   assert.equal(refused.code, 1);
   assert.match(refused.out, /dubious ownership[^]*safe\.directory/);
   assert.ok(!existsSync(inProject('.env')) && !existsSync(inProject('.gitignore')));
