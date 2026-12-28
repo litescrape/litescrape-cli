@@ -1,0 +1,43 @@
+{
+  "name": "litescrape",
+  "version": "0.1.0",
+  "description": "Search the web, scrape pages, run jobs and watch pages for changes with Litescrape, from your terminal or coding agent.",
+  "type": "module",
+  "bin": {
+    "litescrape": "bin/litescrape.js"
+  },
+  "files": [
+    "bin",
+    "skill",
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/env.test.js test/login.test.js test/commands.test.js test/web.test.js test/jobs.test.js test/monitors.test.js test/setup.test.js test/terminal.test.js"
+  },
+  "author": "Litescraper <support@litescrape.com>",
+  "license": "MIT",
+  "homepage": "https://litescrape.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/litescrape/litescrape-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/litescrape/litescrape-cli/issues"
+  },
+  "keywords": [
+    "litescrape",
+    "cli",
+    "web scraping",
+    "web search",
+    "serp api",
+    "monitoring",
+    "agent skill",
+    "mcp"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

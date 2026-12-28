@@ -1,0 +1,25 @@
+# Publishes to npm when a version tag is pushed: v0.1.0 for version 0.1.0 in package.json.
+# Uses npm trusted publishing: on npmjs.com, add this repository and publish.yml as the package's trusted publisher.
+name: Publish
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Check that the tag matches the package version
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm test
+      - run: npm publish --provenance
